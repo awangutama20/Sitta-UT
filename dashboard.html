@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA – Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ===================== -->
+    <!-- SIDEBAR KIRI          -->
+    <!-- ===================== -->
+    <aside class="sidebar">
+
+      <!-- Logo & Nama Aplikasi -->
+      <div class="sidebar-brand">
+      <div class="brand-logo">
+          <img src="assets/logo-ut.png" alt="Logo UT">
+      </div>
+        <div>
+          <div class="brand-nama">SITTA</div>
+          <div class="brand-sub">Universitas Terbuka</div>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi -->
+      <nav class="sidebar-nav">
+
+        <div class="nav-label">Menu Utama</div>
+
+        <a class="nav-link aktif" href="dashboard.html">
+          <span>🏠</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="stok.html">
+          <span>📚</span> Informasi Bahan Ajar
+        </a>
+
+        <a class="nav-link" href="tracking.html">
+          <span>🚚</span> Tracking Pengiriman
+        </a>
+
+        <!-- Menu Laporan dengan submenu -->
+        <div class="nav-item-dropdown" id="menuLaporan">
+          <div class="nav-link nav-dropdown-toggle" onclick="toggleDropdown('menuLaporan')">
+            <span>📊</span> Laporan
+            <span class="nav-arrow" id="arrowLaporan">›</span>
+          </div>
+          <!-- Submenu -->
+          <div class="nav-submenu" id="submenuLaporan">
+            <div class="nav-link nav-sub" onclick="tampilMonitoring()">
+              <span>📈</span> Monitoring Progress DO
+            </div>
+            <div class="nav-link nav-sub" onclick="tampilRekap()">
+              <span>📋</span> Rekap Bahan Ajar
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-link" onclick="tampilHistori()">
+          <span>🧾</span> Histori Transaksi
+        </div>
+
+        <div class="nav-label" style="margin-top:16px">Akun</div>
+
+        <div class="nav-link" onclick="logout()">
+          <span>🚪</span> Keluar
+        </div>
+
+      </nav>
+    </aside>
+
+    <!-- ===================== -->
+    <!-- KONTEN KANAN          -->
+    <!-- ===================== -->
+    <div class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-kiri">
+          <div class="topbar-judul">Dashboard Aplikasi SITTA</div>
+          <div class="topbar-greeting" id="teksGreeting">Selamat Datang</div>
+        </div>
+        <div class="topbar-kanan">
+          <div class="topbar-user">
+            <div class="avatar" id="avatarInisial">A</div>
+            <div>
+              <div class="user-nama" id="userNama">Admin</div>
+              <div class="user-role" id="userRole">–</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Area konten yang bisa berubah -->
+      <div class="page-body" id="areaKonten">
+
+        <!-- ======================== -->
+        <!-- KONTEN DEFAULT DASHBOARD -->
+        <!-- ======================== -->
+
+        <div class="page-title">📊 Overview</div>
+        <p class="page-subtitle">Ringkasan aktivitas terkini sistem SITTA.</p>
+
+        <!-- Kartu Statistik -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div>
+              <div class="stat-label">Total Stok Bahan Ajar</div>
+              <div class="stat-nilai" id="statStok">–</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div>
+              <div class="stat-label">Total Judul</div>
+              <div class="stat-nilai" id="statJudul">–</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div>
+              <div class="stat-label">Stok Cukup</div>
+              <div class="stat-nilai" id="statCukup">–</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div>
+              <div class="stat-label">Stok Rendah</div>
+              <div class="stat-nilai" id="statRendah">–</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Akses Cepat -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-judul">⚡ Akses Cepat</span>
+          </div>
+          <div class="quick-grid">
+            <div class="quick-card" onclick="window.location.href='stok.html'">
+              <span class="quick-icon">📚</span>
+              <div class="quick-judul">Informasi Bahan Ajar</div>
+              <div class="quick-desc">Lihat & kelola stok</div>
+            </div>
+            <div class="quick-card" onclick="window.location.href='tracking.html'">
+              <span class="quick-icon">🚚</span>
+              <div class="quick-judul">Tracking Pengiriman</div>
+              <div class="quick-desc">Cari status DO</div>
+            </div>
+            <div class="quick-card" onclick="tampilMonitoring()">
+              <span class="quick-icon">📈</span>
+              <div class="quick-judul">Monitoring DO</div>
+              <div class="quick-desc">Progress pengiriman</div>
+            </div>
+            <div class="quick-card" onclick="tampilHistori()">
+              <span class="quick-icon">🧾</span>
+              <div class="quick-judul">Histori Transaksi</div>
+              <div class="quick-desc">Riwayat pengiriman</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Stok Terkini -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-judul">📚 Stok Bahan Ajar Terkini</span>
+            <a href="stok.html" class="btn-kecil">Lihat Semua</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode Barang</th>
+                  <th>Nama Barang</th>
+                  <th>Jenis</th>
+                  <th>Stok</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tabelStokDashboard">
+                <tr>
+                  <td colspan="5" style="text-align:center; color:#6B7A99">
+                    Memuat data...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /areaKonten -->
+    </div><!-- /main-content -->
+  </div><!-- /layout -->
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

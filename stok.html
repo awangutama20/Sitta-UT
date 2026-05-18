@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA – Informasi Bahan Ajar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">UT</div>
+        <div>
+          <div class="brand-nama">SITTA</div>
+          <div class="brand-sub">Universitas Terbuka</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">Menu Utama</div>
+        <a class="nav-link" href="dashboard.html">
+          <span>🏠</span> Dashboard
+        </a>
+        <a class="nav-link aktif" href="stok.html">
+          <span>📚</span> Informasi Bahan Ajar
+        </a>
+        <a class="nav-link" href="tracking.html">
+          <span>🚚</span> Tracking Pengiriman
+        </a>
+        <div class="nav-item-dropdown" id="menuLaporan">
+          <div class="nav-link nav-dropdown-toggle" onclick="toggleDropdown('menuLaporan')">
+            <span>📊</span> Laporan
+            <span class="nav-arrow" id="arrowLaporan">›</span>
+          </div>
+          <div class="nav-submenu" id="submenuLaporan">
+            <a class="nav-link nav-sub" href="dashboard.html">
+              <span>📈</span> Monitoring Progress DO
+            </a>
+            <a class="nav-link nav-sub" href="dashboard.html">
+              <span>📋</span> Rekap Bahan Ajar
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="dashboard.html">
+          <span>🧾</span> Histori Transaksi
+        </a>
+        <div class="nav-label" style="margin-top:16px">Akun</div>
+        <div class="nav-link" onclick="logout()">
+          <span>🚪</span> Keluar
+        </div>
+      </nav>
+    </aside>
+
+    <!-- KONTEN KANAN -->
+    <div class="main-content">
+
+      <header class="topbar">
+        <div class="topbar-kiri">
+          <div class="topbar-judul">📚 Informasi Bahan Ajar</div>
+          <div class="topbar-greeting" id="teksGreeting">Selamat Datang</div>
+        </div>
+        <div class="topbar-kanan">
+          <div class="topbar-user">
+            <div class="avatar" id="avatarInisial">A</div>
+            <div>
+              <div class="user-nama" id="userNama">Admin</div>
+              <div class="user-role" id="userRole">–</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-body">
+
+        <div class="page-title">Stok Bahan Ajar</div>
+        <p class="page-subtitle">
+          Data bersumber dari <code>dataBahanAjar</code> di file data.js.
+        </p>
+
+        <!-- Toolbar: pencarian + tombol tambah -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between;
+                      align-items:center; flex-wrap:wrap; gap:12px">
+            <input
+              type="text"
+              id="inputCariStok"
+              placeholder="🔍 Cari nama atau kode barang..."
+              style="padding:11px 14px; border:2px solid #D9E3F0;
+                     border-radius:8px; font-family:Poppins,sans-serif;
+                     font-size:14px; outline:none; min-width:260px;"
+              oninput="filterStok()"
+            >
+            <button class="btn-tambah" onclick="bukaModal('modalTambahStok')">
+              ➕ Tambah Stok Baru
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid kartu buku -->
+        <div class="buku-grid" id="gridBuku">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+
+        <!-- Tabel (alternatif tampilan) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-judul">📋 Tabel Lengkap</span>
+            <span id="infoJumlah" style="font-size:13px; color:#6B7A99"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cover</th>
+                  <th>Kode Lokasi</th>
+                  <th>Kode Barang</th>
+                  <th>Nama Barang</th>
+                  <th>Jenis</th>
+                  <th>Edisi</th>
+                  <th>Stok</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelStok">
+                <!-- Diisi oleh JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Tambah Stok ===== -->
+  <div class="modal-overlay" id="modalTambahStok">
+    <div class="modal-kotak" style="max-width:500px">
+
+      <button class="modal-tutup" onclick="tutupModal('modalTambahStok')">✕</button>
+      <h3>➕ Tambah Stok Baru</h3>
+      <p>Isi form di bawah untuk menambah data bahan ajar.</p>
+
+      <form id="formTambahStok" onsubmit="submitTambahStok(event)">
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+          <div class="form-group">
+            <label class="form-group label">Kode Lokasi *</label>
+            <input type="text" class="input-field" id="inKodeLokasi"
+              placeholder="0TMP01" required>
+          </div>
+          <div class="form-group">
+            <label class="form-group label">Kode Barang *</label>
+            <input type="text" class="input-field" id="inKodeBarang"
+              placeholder="EKMA4111" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px">
+          <label class="form-group label">Nama Barang *</label>
+          <input type="text" class="input-field" id="inNamaBarang"
+            placeholder="Pengantar Bisnis" required style="margin-bottom:0">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px">
+          <div class="form-group">
+            <label class="form-group label">Jenis</label>
+            <select class="input-field" id="inJenis" style="margin-bottom:0">
+              <option value="BMP">BMP</option>
+              <option value="Modul">Modul</option>
+              <option value="Suplemen">Suplemen</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-group label">Edisi</label>
+            <input type="number" class="input-field" id="inEdisi"
+              value="1" min="1" style="margin-bottom:0">
+          </div>
+          <div class="form-group">
+            <label class="form-group label">Stok *</label>
+            <input type="number" class="input-field" id="inStok"
+              placeholder="0" min="0" required style="margin-bottom:0">
+          </div>
+        </div>
+
+        <!-- ===== BAGIAN BARU: Upload Gambar Cover ===== -->
+        <div style="margin-top:14px">
+          <label class="form-group label">Cover Buku (opsional)</label>
+
+          <!-- Kotak klik untuk pilih gambar -->
+          <div id="areaPilihGambar" onclick="document.getElementById('inputGambar').click()"
+            style="
+              border: 2px dashed #D9E3F0;
+              border-radius: 10px;
+              padding: 20px;
+              text-align: center;
+              cursor: pointer;
+              transition: all 0.2s;
+              margin-top: 6px;
+            "
+            onmouseover="this.style.borderColor='#003366'; this.style.background='#F4F7FC'"
+            onmouseout="this.style.borderColor='#D9E3F0'; this.style.background='white'"
+          >
+            <!-- Preview gambar — tersembunyi dulu -->
+            <img
+              id="previewGambar"
+              style="
+                display: none;
+                width: 100px;
+                height: 130px;
+                object-fit: cover;
+                border-radius: 8px;
+                margin: 0 auto 10px;
+                display: none;
+              "
+            >
+
+            <!-- Teks petunjuk -->
+            <div id="teksUpload">
+              <div style="font-size: 32px; margin-bottom: 8px">🖼️</div>
+              <div style="font-size: 13px; font-weight: 600; color: #003366">
+                Klik untuk pilih gambar
+              </div>
+              <div style="font-size: 12px; color: #6B7A99; margin-top: 4px">
+                Format: JPG, PNG (maks. 2MB)
+              </div>
+            </div>
+          </div>
+
+          <!-- Input file yang disembunyikan -->
+          <!-- accept="image/*" = hanya file gambar yang bisa dipilih -->
+          <input
+            type="file"
+            id="inputGambar"
+            accept="image/*"
+            style="display: none"
+            onchange="previewCover(event)"
+          >
+
+          <!-- Tombol hapus gambar — muncul setelah gambar dipilih -->
+          <button
+            type="button"
+            id="btnHapusGambar"
+            onclick="hapusGambar()"
+            style="
+              display: none;
+              margin-top: 8px;
+              padding: 6px 14px;
+              background: transparent;
+              color: #DC3545;
+              border: 1px solid #DC3545;
+              border-radius: 6px;
+              font-family: Poppins, sans-serif;
+              font-size: 12px;
+              font-weight: 600;
+              cursor: pointer;
+              width: 100%;
+            "
+          >
+            🗑️ Hapus Gambar
+          </button>
+
+        </div>
+        <!-- ===== AKHIR BAGIAN UPLOAD GAMBAR ===== -->
+
+        <div style="display:flex; gap:10px; margin-top:20px">
+          <button type="submit" class="btn-login" style="flex:1">
+            💾 Simpan
+          </button>
+          <button type="button" onclick="tutupModal('modalTambahStok')"
+            style="
+              flex:1; padding:12px; background:transparent;
+              color:var(--navy); border:2px solid var(--navy);
+              border-radius:8px; font-family:Poppins,sans-serif;
+              font-size:14px; font-weight:600; cursor:pointer;
+            ">
+            Batal
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

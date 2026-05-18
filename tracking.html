@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA – Tracking Pengiriman</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ===================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">UT</div>
+        <div>
+          <div class="brand-nama">SITTA</div>
+          <div class="brand-sub">Universitas Terbuka</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">Menu Utama</div>
+        <a class="nav-link" href="dashboard.html">
+          <span>🏠</span> Dashboard
+        </a>
+        <a class="nav-link" href="stok.html">
+          <span>📚</span> Informasi Bahan Ajar
+        </a>
+        <a class="nav-link aktif" href="tracking.html">
+          <span>🚚</span> Tracking Pengiriman
+        </a>
+        <div class="nav-item-dropdown" id="menuLaporan">
+          <div class="nav-link nav-dropdown-toggle" onclick="toggleDropdown('menuLaporan')">
+            <span>📊</span> Laporan
+            <span class="nav-arrow" id="arrowLaporan">›</span>
+          </div>
+          <div class="nav-submenu" id="submenuLaporan">
+            <a class="nav-link nav-sub" href="dashboard.html">
+              <span>📈</span> Monitoring Progress DO
+            </a>
+            <a class="nav-link nav-sub" href="dashboard.html">
+              <span>📋</span> Rekap Bahan Ajar
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="dashboard.html">
+          <span>🧾</span> Histori Transaksi
+        </a>
+        <div class="nav-label" style="margin-top:16px">Akun</div>
+        <div class="nav-link" onclick="logout()">
+          <span>🚪</span> Keluar
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ===================== -->
+    <!-- KONTEN KANAN          -->
+    <!-- ===================== -->
+    <div class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-kiri">
+          <div class="topbar-judul">🚚 Tracking Pengiriman</div>
+          <div class="topbar-greeting" id="teksGreeting">Selamat Datang</div>
+        </div>
+        <div class="topbar-kanan">
+          <div class="topbar-user">
+            <div class="avatar" id="avatarInisial">A</div>
+            <div>
+              <div class="user-nama" id="userNama">Admin</div>
+              <div class="user-role" id="userRole">–</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-body">
+
+        <div class="page-title">Cari Status Pengiriman</div>
+        <p class="page-subtitle">
+          Masukkan Nomor DO untuk melihat detail pengiriman.
+        </p>
+
+        <!-- Kotak Pencarian -->
+        <div class="card">
+          <div class="form-group" style="margin-bottom: 12px">
+            <label class="form-group label">Nomor Delivery Order (DO)</label>
+            <div style="display:flex; gap:10px; margin-top:6px">
+              <input
+                type="text"
+                id="inputNoDO"
+                class="form-group input"
+                placeholder="Contoh: 2023001234"
+                style="flex:1; padding:12px 14px; border:2px solid #D9E3F0;
+                       border-radius:8px; font-family:Poppins,sans-serif;
+                       font-size:14px; outline:none;"
+              >
+              <button class="btn-cari" id="btnCari" onclick="cariTracking()">
+                🔍 Cari
+              </button>
+            </div>
+          </div>
+
+          <!-- Petunjuk nomor yang bisa dicoba -->
+          <p style="font-size:12px; color:#6B7A99; margin-bottom:8px">
+            Coba nomor ini:
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <span class="chip" onclick="isiDanCari('2023001234')">
+              2023001234
+            </span>
+            <span class="chip" onclick="isiDanCari('2023005678')">
+              2023005678
+            </span>
+          </div>
+        </div>
+
+        <!-- Tampil kalau nomor DO tidak ditemukan -->
+        <div class="card" id="kotakTidakDitemukan" style="display:none; text-align:center; padding:40px">
+          <div style="font-size:48px; margin-bottom:12px">📭</div>
+          <div style="font-size:16px; font-weight:600; color:#1A2340; margin-bottom:6px">
+            Data tidak ditemukan
+          </div>
+          <div style="font-size:14px; color:#6B7A99">
+            Nomor DO yang kamu masukkan tidak ada dalam sistem.<br>
+            Periksa kembali nomornya.
+          </div>
+        </div>
+
+        <!-- Hasil Tracking — tersembunyi dulu -->
+        <div id="hasilTracking" style="display:none">
+
+          <!-- Header: info paket -->
+          <div class="tracking-header">
+            <div>
+              <div class="tracking-nama" id="trackNama">–</div>
+              <div class="tracking-nodo" id="trackNoDO">–</div>
+              <div id="trackBadgeStatus"></div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px; color:rgba(255,255,255,0.65)">
+                Tanggal Kirim
+              </div>
+              <div style="font-size:15px; font-weight:700" id="trackTanggal">
+                –
+              </div>
+            </div>
+          </div>
+
+          <!-- Detail Pengiriman -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-judul">📋 Detail Pengiriman</span>
+            </div>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <div class="detail-label">Ekspedisi</div>
+                <div class="detail-nilai" id="trackEkspedisi">–</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Jenis Paket</div>
+                <div class="detail-nilai" id="trackPaket">–</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Total Pembayaran</div>
+                <div class="detail-nilai" id="trackTotal">–</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Status</div>
+                <div class="detail-nilai" id="trackStatus">–</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Perjalanan -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-judul">📍 Perjalanan Paket</span>
+            </div>
+            <div class="timeline" id="timelineTracking">
+              <!-- Diisi oleh JavaScript -->
+            </div>
+          </div>
+
+        </div><!-- /hasilTracking -->
+
+      </div><!-- /page-body -->
+    </div><!-- /main-content -->
+  </div><!-- /layout -->
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA – Login | Universitas Terbuka</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-page">
+
+    <!-- ======= KIRI: Branding ======= -->
+    <div class="login-kiri">
+      <div class="kotak-logo">
+          <img src="assets/logo-ut.png" alt="Logo UT">
+      </div>
+      <h1>Selamat Datang<br>di SITTA</h1>
+      <p>Sistem Informasi Tiras dan Transaksi Bahan Ajar Universitas Terbuka</p>
+    </div>
+
+    <!-- ======= KANAN: Form Login ======= -->
+    <div class="login-kanan">
+
+      <h2>Masuk ke Akun</h2>
+      <p class="subjudul">Masukkan email dan password akun UT-Daerah kamu.</p>
+
+      <!-- Pesan error — tersembunyi dulu, muncul kalau login gagal -->
+      <div class="kotak-error" id="pesanError">
+        ⚠️ Email atau password yang kamu masukkan salah.
+      </div>
+
+      <!-- Form Login -->
+      <form id="formLogin">
+
+        <div class="form-group">
+          <label for="inputEmail">Email</label>
+          <input 
+            type="email" 
+            id="inputEmail" 
+            placeholder="contoh@ut.ac.id"
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="inputPassword">Password</label>
+          <input 
+            type="password" 
+            id="inputPassword" 
+            placeholder="Masukkan password"
+          >
+        </div>
+
+        <div class="form-extras">
+          <span class="link" onclick="bukaModal('modalLupaPassword')">
+            Lupa Password?
+          </span>
+        </div>
+
+        <button type="submit" class="btn-login">🔐 Masuk</button>
+
+      </form>
+
+      <p class="teks-register">
+        Belum punya akun? 
+        <span class="link" onclick="bukaModal('modalDaftar')">Daftar</span>
+      </p>
+
+      <!-- Petunjuk demo -->
+      <div style="margin-top:24px; padding:14px; background:#F4F7FC; border-radius:8px; font-size:12px; color:#6B7A99;">
+        <strong>Demo — coba login dengan:</strong><br>
+        📧 admin@ut.ac.id &nbsp;|&nbsp; 🔑 admin123
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======= MODAL: Lupa Password ======= -->
+  <div class="modal-overlay" id="modalLupaPassword">
+    <div class="modal-kotak">
+
+      <button class="modal-tutup" onclick="tutupModal('modalLupaPassword')">✕</button>
+
+      <h3>🔑 Lupa Password</h3>
+      <p>Masukkan email terdaftar kamu. Kami akan mengirimkan tautan reset password.</p>
+
+      <input 
+        type="email" 
+        class="input-field" 
+        id="emailReset" 
+        placeholder="contoh@ut.ac.id"
+      >
+
+      <button class="btn-login" onclick="kirimReset()">📩 Kirim Tautan Reset</button>
+
+    </div>
+  </div>
+
+  <!-- ======= MODAL: Daftar ======= -->
+  <div class="modal-overlay" id="modalDaftar">
+    <div class="modal-kotak">
+
+      <button class="modal-tutup" onclick="tutupModal('modalDaftar')">✕</button>
+
+      <h3>📝 Daftar Akun Baru</h3>
+      <p>
+        Pendaftaran akun SITTA hanya bisa dilakukan oleh Admin Pusat UT.<br>
+        Hubungi admin untuk mendapatkan akses.
+      </p>
+
+      <div style="background:#F4F7FC; border-radius:8px; padding:14px; font-size:13px; margin-bottom:14px;">
+        📧 admin-sitta@ut.ac.id<br>
+        📞 (021) 1234-5678<br>
+        🕐 Senin–Jumat, 08.00–16.00 WIB
+      </div>
+
+      <button class="btn-login" onclick="tutupModal('modalDaftar')">Mengerti</button>
+
+    </div>
+  </div>
+
+  <!-- Load data dulu, baru script -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

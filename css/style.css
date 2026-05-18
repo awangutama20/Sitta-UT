@@ -1,0 +1,1056 @@
+/* Import font Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Ubah nilai di sini, warnanya berubah di seluruh halaman */
+:root {
+  --navy: #003366;        /* biru tua UT */
+  --gold: #E8A820;        /* kuning emas UT */
+  --putih: #ffffff;
+  --abu-muda: #F4F7FC;    /* background halaman */
+  --abu-border: #D9E3F0;  /* warna border */
+  --teks-gelap: #1A2340;
+  --teks-abu: #6B7A99;
+  --merah: #DC3545;       /* error */
+  --hijau: #28A745;       /* sukses */
+}
+
+/* Reset: hapus margin/padding bawaan browser yang beda-beda */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* lebar elemen sudah termasuk border & padding */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--abu-muda);
+  color: var(--teks-gelap);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================================
+   HALAMAN LOGIN
+   ================================ */
+
+/* Flexbox: kiri dan kanan sejajar horizontal */
+.login-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sisi kiri - latar biru dengan branding */
+.login-kiri {
+  flex: 1;                    /* ambil sisa ruang yang ada */
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;     /* anak-anak tersusun vertikal */
+  align-items: center;        /* rata tengah horizontal */
+  justify-content: center;    /* rata tengah vertikal */
+  padding: 48px;
+  color: white;
+  text-align: center;
+}
+
+.login-kiri .kotak-logo {
+  width: 100px;
+  height: 100px;
+  background: white;
+  border-radius: 20px;
+  padding: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.login-kiri .kotak-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.login-kiri h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.login-kiri p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 280px;
+  line-height: 1.7;
+}
+
+/* Sisi kanan - form putih */
+.login-kanan {
+  width: 440px;
+  background: var(--putih);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+}
+
+.login-kanan h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.login-kanan .subjudul {
+  font-size: 14px;
+  color: var(--teks-abu);
+  margin-bottom: 28px;
+}
+
+/* --------------------------------
+   Form Elements
+   -------------------------------- */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teks-gelap);
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--abu-border);
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: var(--teks-gelap);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* Efek saat input diklik */
+.form-group input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+/* Baris "Lupa Password?" */
+.form-extras {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.link {
+  font-size: 13px;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+/* Tombol Login */
+.btn-login {
+  width: 100%;
+  padding: 13px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-login:hover {
+  background: #002244;
+}
+
+/* Teks "Belum punya akun?" */
+.teks-register {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--teks-abu);
+}
+
+/* Kotak error */
+.kotak-error {
+  background: #f8d7da;
+  color: var(--merah);
+  border: 1px solid #f5c2c7;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: none; /* awalnya disembunyikan */
+}
+
+/* ================================
+   MODAL / POP-UP
+   ================================ */
+
+/* Layer gelap di belakang modal */
+.modal-overlay {
+  display: none;              /* default tersembunyi */
+  position: fixed;            /* menempel di layar, tidak ikut scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);  /* hitam transparan 50% */
+  z-index: 999;               /* di atas semua elemen */
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ketika class "aktif" ditambahkan, modal muncul */
+.modal-overlay.aktif {
+  display: flex;
+}
+
+/* Kotak putih di tengah modal */
+.modal-kotak {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+}
+
+.modal-kotak h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.modal-kotak p {
+  font-size: 14px;
+  color: var(--teks-abu);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* Input di dalam modal */
+.input-field {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid var(--abu-border);
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+.input-field:focus {
+  border-color: var(--navy);
+}
+
+/* Tombol X tutup modal */
+.modal-tutup {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--teks-abu);
+  line-height: 1;
+}
+
+.modal-tutup:hover {
+  color: var(--merah);
+}
+
+/* ================================
+   RESPONSIVE - layar kecil
+   ================================ */
+@media (max-width: 768px) {
+  .login-kiri {
+    display: none; /* sembunyikan sisi kiri di HP */
+  }
+  .login-kanan {
+    width: 100%;
+  }
+}
+
+/* ================================
+   LAYOUT UTAMA (Sidebar + Konten)
+   ================================ */
+
+/* Flexbox horizontal: sidebar kiri, konten kanan */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ================================
+   SIDEBAR
+   ================================ */
+.sidebar {
+  width: 240px;              /* lebar tetap */
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  position: fixed;           /* menempel, tidak ikut scroll */
+  top: 0;
+  left: 0;
+  height: 100vh;             /* tinggi penuh layar */
+  overflow-y: auto;          /* scroll kalau konten panjang */
+}
+
+/* Logo area di atas sidebar */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border-radius: 10px;
+  padding: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-nama {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Area navigasi */
+.sidebar-nav {
+  padding: 14px 0;
+  flex: 1;
+}
+
+/* Label section kecil */
+.nav-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px 18px 4px;
+}
+
+/* Tiap item menu */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  color: rgba(255,255,255,0.7);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+  text-decoration: none;     /* hilangkan underline dari tag <a> */
+}
+
+.nav-link:hover {
+  color: white;
+  background: rgba(255,255,255,0.08);
+  border-left-color: var(--gold);
+}
+
+/* Menu yang sedang aktif */
+.nav-link.aktif {
+  color: white;
+  background: rgba(255,255,255,0.08);
+  border-left-color: var(--gold);
+}
+
+/* Tanda panah dropdown */
+.nav-arrow {
+  margin-left: auto;         /* dorong ke kanan */
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+/* Panah berputar saat dropdown terbuka */
+.nav-arrow.terbuka {
+  transform: rotate(90deg);
+}
+
+/* Submenu */
+.nav-submenu {
+  display: none;             /* tersembunyi default */
+  background: rgba(0,0,0,0.15);
+}
+
+.nav-submenu.terbuka {
+  display: block;            /* muncul saat aktif */
+}
+
+/* Item submenu sedikit menjorok ke dalam */
+.nav-sub {
+  padding-left: 46px;
+  font-size: 13px;
+}
+
+/* ================================
+   TOPBAR (Header atas konten)
+   ================================ */
+.main-content {
+  flex: 1;
+  margin-left: 240px;        /* geser kanan sejauh lebar sidebar */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 64px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--abu-border);
+  position: sticky;          /* topbar tetap di atas saat scroll */
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,51,102,0.06);
+}
+
+.topbar-kiri {
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar-judul {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.topbar-greeting {
+  font-size: 13px;
+  color: var(--teks-abu);
+}
+
+.topbar-kanan {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.topbar-user:hover {
+  background: var(--abu-muda);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.user-nama {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teks-gelap);
+}
+
+.user-role {
+  font-size: 11px;
+  color: var(--teks-abu);
+}
+
+/* ================================
+   AREA KONTEN HALAMAN
+   ================================ */
+.page-body {
+  padding: 28px;
+  flex: 1;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--teks-abu);
+  margin-bottom: 24px;
+}
+
+/* ================================
+   KARTU STATISTIK
+   ================================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 4 kolom */
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 24px rgba(0,51,102,0.08);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-icon {
+  font-size: 32px;
+  width: 52px;
+  height: 52px;
+  background: var(--abu-muda);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--teks-abu);
+  margin-bottom: 4px;
+}
+
+.stat-nilai {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--teks-gelap);
+}
+
+/* ================================
+   CARD UMUM
+   ================================ */
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,51,102,0.08);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--abu-muda);
+}
+
+.card-judul {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Tombol kecil di card header */
+.btn-kecil {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-kecil:hover {
+  background: var(--navy);
+  color: white;
+}
+
+/* ================================
+   AKSES CEPAT
+   ================================ */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.quick-card {
+  background: var(--abu-muda);
+  border-radius: 10px;
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.quick-card:hover {
+  background: white;
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,51,102,0.12);
+}
+
+.quick-icon {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.quick-judul {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.quick-desc {
+  font-size: 11px;
+  color: var(--teks-abu);
+  margin-top: 4px;
+}
+
+/* ================================
+   TABEL
+   ================================ */
+.table-wrap {
+  overflow-x: auto;          /* scroll horizontal kalau tabel lebar */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead th {
+  background: var(--navy);
+  color: white;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--abu-border);
+  transition: background 0.15s;
+}
+
+tbody tr:hover {
+  background: #f0f4ff;
+}
+
+tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+/* Badge status stok */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-hijau  { background: #d4edda; color: var(--hijau); }
+.badge-kuning { background: #fff3cd; color: #856404; }
+.badge-merah  { background: #f8d7da; color: var(--merah); }
+
+/* ================================
+   HALAMAN TRACKING
+   ================================ */
+
+/* Tombol Cari */
+.btn-cari {
+  padding: 12px 24px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-cari:hover {
+  background: #002244;
+}
+
+/* Chip/pill nomor DO contoh */
+.chip {
+  padding: 5px 14px;
+  background: var(--abu-muda);
+  border: 1px solid var(--abu-border);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chip:hover {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+/* Header hasil tracking — latar biru */
+.tracking-header {
+  background: linear-gradient(135deg, var(--navy) 0%, #005588 100%);
+  border-radius: 12px;
+  padding: 24px;
+  color: white;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tracking-nama {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tracking-nodo {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 10px;
+}
+
+/* Badge status di dalam tracking header */
+.badge-tracking {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.badge-tracking.dikirim {
+  background: #28A745;
+  color: white;
+}
+
+.badge-tracking.perjalanan {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* Grid 2 kolom untuk detail pengiriman */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 11px;
+  color: var(--teks-abu);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.detail-nilai {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teks-gelap);
+}
+
+/* ================================
+   TIMELINE PERJALANAN PAKET
+   ================================ */
+.timeline {
+  padding: 8px 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  position: relative;
+}
+
+/* Garis vertikal penghubung antar item */
+.timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 13px;           /* sejajar tengah lingkaran dot */
+  top: 34px;
+  bottom: -10px;
+  width: 2px;
+  background: var(--abu-border);
+}
+
+/* Lingkaran status di kiri */
+.timeline-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-top: 2px;
+  z-index: 1;           /* pastikan di atas garis */
+}
+
+.timeline-dot.selesai {
+  background: var(--hijau);
+  color: white;
+}
+
+.timeline-dot.proses {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.timeline-dot.menunggu {
+  background: var(--abu-border);
+  color: var(--teks-abu);
+}
+
+/* Teks keterangan */
+.timeline-keterangan {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--teks-gelap);
+  line-height: 1.4;
+}
+
+.timeline-waktu {
+  font-size: 12px;
+  color: var(--teks-abu);
+  margin-top: 3px;
+}
+
+/* ================================
+   HALAMAN STOK — GRID KARTU BUKU
+   ================================ */
+
+.btn-tambah {
+  padding: 11px 20px;
+  background: var(--gold);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-tambah:hover {
+  background: #c8920e;
+}
+
+/* Grid kartu buku — responsive */
+.buku-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+/* Tiap kartu buku */
+.buku-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,51,102,0.08);
+  overflow: hidden;         /* gambar tidak keluar dari kartu */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.buku-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 32px rgba(0,51,102,0.15);
+}
+
+/* Kotak gambar cover */
+.buku-cover {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;        /* gambar dipotong proporsional */
+  display: block;
+  background: var(--abu-muda);
+}
+
+/* Kalau gambar gagal load */
+.buku-cover-placeholder {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, var(--navy), #005588);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+/* Info di bawah gambar */
+.buku-info {
+  padding: 14px;
+}
+
+.buku-nama {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teks-gelap);
+  margin-bottom: 4px;
+  line-height: 1.4;
+
+  /* Potong teks lebih dari 2 baris */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.buku-kode {
+  font-size: 11px;
+  color: var(--teks-abu);
+  margin-bottom: 8px;
+}
+
+.buku-stok {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.buku-stok-angka {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.buku-stok-label {
+  font-size: 10px;
+  color: var(--teks-abu);
+}
+
+/* Kolom cover di tabel */
+.cover-mini {
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.cover-mini-placeholder {
+  width: 48px;
+  height: 60px;
+  background: var(--abu-muda);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* Tombol aksi di tabel */
+.btn-hapus {
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--merah);
+  border: 1px solid var(--merah);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-hapus:hover {
+  background: var(--merah);
+  color: white;
+}
